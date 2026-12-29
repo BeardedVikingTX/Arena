@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /includes/
+Disallow: /config.php
+Disallow: /dashboard.php
+Disallow: /profile.php
+Disallow: /submit_flag.php
+Disallow: /logout.php
+Disallow: /submit_egg.php
+Disallow: /avatar.php
+Sitemap: https://arena.valhallasecuritylabs.com/sitemap.xml

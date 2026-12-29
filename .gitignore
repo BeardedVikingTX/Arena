@@ -1,0 +1,4 @@
+arena-private/settings.php
+.env
+*.log
+*.sql.gz

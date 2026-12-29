@@ -1,0 +1,2 @@
+# Include files are loaded server-side, never directly from a browser.
+Require all denied

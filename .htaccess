@@ -1,0 +1,6 @@
+# Apache / cPanel: prevent listings and deny access to internal PHP helpers and sensitive artifacts.
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^(\.env.*|\.ht.*|config\.php|composer\.(json|lock)|.*\.(sql|log|bak|ini|zip))$">
+    Require all denied
+</FilesMatch>
