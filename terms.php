@@ -28,7 +28,7 @@ page_start('Rules of engagement', 'ARENA participation rules, challenge boundari
         </article>
         <aside class="content-aside">
             <div class="content-panel"><h2>Before the trial</h2><ul class="clean-list"><li>Stay inside published puzzles.</li><li>Respect every player.</li><li>Keep real data out of submissions.</li><li>Report unexpected defects privately.</li></ul><a class="arena-btn arena-btn-primary" href="challenges.php">Enter the trials</a></div>
-            <details class="content-panel rune-secret"><summary>ᛞ An ancient oath-mark</summary><p><span class="mono">EGG{OATH_KEEPER_625}</span></p></details>
+            <?php egg_fragment_comment('egg-norse',1); ?>
             <div class="content-panel"><h2>Need clarification?</h2><p>When in doubt, ask before proceeding.</p><a href="contact.php" class="arena-btn arena-btn-outline">Contact Valhalla</a></div>
         </aside>
     </div>

@@ -4,7 +4,7 @@ require __DIR__ . '/includes/bootstrap.php';
 require __DIR__ . '/includes/hunt.php';
 page_start('About the project', 'Discover the purpose of ARENA, the Ragnarok research project, the player community and our approach to responsible security education.', 'about.php');
 ?>
-<!-- ARENA{ARCHIVE_OF_FROST_219} -->
+<?php source_seal('s1-source-about'); egg_fragment_comment('egg-frost',1); ?>
 <main id="main-content" class="shell inner-page">
     <header class="page-heading">
         <p class="eyebrow">Valhalla Security Labs / Project ARENA</p>
@@ -28,7 +28,7 @@ page_start('About the project', 'Discover the purpose of ARENA, the Ragnarok res
         <aside class="content-aside">
             <div class="content-panel"><span class="season-symbol" aria-hidden="true">ᛉ</span><h2>Our principles</h2><ul class="clean-list"><li>Permission before testing</li><li>Synthetic challenge material</li><li>Evidence over assumptions</li><li>Privacy-minded player accounts</li><li>Responsible disclosure</li></ul><a class="arena-btn arena-btn-outline" href="terms.php">Read the rules</a></div>
             <div class="content-panel"><h2>Begin your saga</h2><p class="muted-copy">Enter Season One and earn your first flag.</p><a class="arena-btn arena-btn-primary" href="challenges.php">Explore challenges</a></div>
-            <details class="rune-secret content-panel"><summary>ᚺ A whisper in the archive</summary><p><span class="mono">EGG{FROST_RELIC_579}</span></p></details>
+            <?php egg_fragment_mark('egg-norse',2,'ᛞ · Archivist’s mark'); ?>
         <?php case_door('s1-render-form','An unexplained ink stain'); ?></aside>
     </div>
 </main>

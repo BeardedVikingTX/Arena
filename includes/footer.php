@@ -13,12 +13,12 @@ if (!defined('ARENA_ENTRY')) { http_response_code(404); exit; }
             <a href="<?= e($config['organization_url']) ?>">VSL</a>
             <button type="button" data-open-preferences>Preferences</button>
         </div>
-        <details class="rune-secret footer-secret"><summary aria-label="Inspect the raven rune" title="A peculiar rune">ᛟ</summary><p><span class="mono">EGG{RAVEN_SIGNAL_410}</span></p></details>
+        <?php egg_fragment_mark('egg-raven',1,'ᛟ'); ?>
         <a class="back-top" href="#main-content" aria-label="Back to content">↑</a>
     </div>
 </footer>
 <?php require __DIR__ . '/cookies.php'; ?>
 <script src="<?= e($config['bootstrap']['js']) ?>" integrity="<?= e($config['bootstrap']['js_integrity']) ?>" crossorigin="anonymous" defer></script>
-<script src="assets/js/functions.js?v=0.3.0" defer></script>
+<script src="assets/js/functions.js?v=0.3.1" defer></script>
 </body>
 </html>

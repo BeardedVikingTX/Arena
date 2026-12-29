@@ -23,7 +23,7 @@ header('X-Robots-Tag: ' . ($indexable ? 'index, follow' : 'noindex, nofollow'));
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+Runic&amp;family=Orbitron:wght@500;700;900&amp;family=Oxanium:wght@400;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="<?= e($config['bootstrap']['css']) ?>" integrity="<?= e($config['bootstrap']['css_integrity']) ?>" crossorigin="anonymous">
-    <link rel="stylesheet" href="assets/css/gui.css?v=0.3.0">
+    <link rel="stylesheet" href="assets/css/gui.css?v=0.3.1">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>

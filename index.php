@@ -71,7 +71,7 @@ page_start('Enter the proving ground', $config['description'], 'index.php');
     </section>
 
     <!-- A deliberately placed fictional flag for the source-reading puzzle; no credentials or private data. -->
-    <!-- ARENA{GATE_OF_ASH_734} -->
+    <?php source_seal('s1-source-index'); ?>
     <section class="section-space season-section" aria-labelledby="season-title">
         <div class="shell">
             <div class="section-heading"><div><p class="eyebrow section-eyebrow">Season one · Veil of the Nine Realms</p><h2 class="section-title" id="season-title">Claim your <span>place.</span></h2></div><p><?= count($catalog) ?> concealed trials, five separate Easter eggs and a new discovery-driven player experience.</p></div>
@@ -82,6 +82,7 @@ page_start('Enter the proving ground', $config['description'], 'index.php');
             </div>
         </div>
     </section>
+    <?php egg_fragment_comment('egg-raven',2); ?>
     <section class="shell space-top"><?php case_door('s1-render-url','A fragment from the echo chamber'); ?></section>
     <section class="section-space"><div class="shell"><div class="section-heading"><div><p class="eyebrow">Explore the realms</p><h2 class="section-title">The archive &amp; <span>forge.</span></h2></div></div><div class="season-grid"><a class="system-card" href="articles.php"><span class="season-symbol" aria-hidden="true">ᚱ</span><h3>Research articles</h3><p>Original notes on evidence and defensive engineering.</p></a><a class="system-card" href="products.php"><span class="season-symbol" aria-hidden="true">ᛏ</span><h3>Forge inventory</h3><p>Explore our fictional merchandise and inventory records.</p></a><a class="system-card" href="dashboard.php"><span class="season-symbol" aria-hidden="true">ᛉ</span><h3>Player command</h3><p>Track your progress, customize your avatar and climb the ranks.</p></a></div></div></section>
     <section class="systems-section section-space" id="systems" aria-labelledby="systems-title">

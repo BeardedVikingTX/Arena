@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline integrity checks. No network requests or actual vulnerability tests."""
 from pathlib import Path
-import hashlib, re, subprocess, shutil, sqlite3
+import hashlib, hmac, re, subprocess, shutil, sqlite3
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 PUB=ROOT/'public'
@@ -20,17 +20,42 @@ for f in PUB.rglob('*.php'):
             assert (PUB/href.split('?',1)[0]).is_file(),(f,href)
 catalog=(PUB/'includes/challenges.php').read_text()
 eggs=(PUB/'includes/eggs.php').read_text()
-pattern=r"'id' => '([^']+)',.*?'points' => (\d+),.*?'answer_hash' => '([a-f0-9]{64})'"
+pattern=r"'id' => '([^']+)',.*?'points' => (\d+),"
 ctf_rows=re.findall(pattern,catalog,re.S)
 egg_rows=re.findall(pattern,eggs,re.S)
 assert len(ctf_rows)==11 and sum(int(x[1]) for x in ctf_rows)==2155
 assert len(egg_rows)==5 and sum(int(x[1]) for x in egg_rows)==260
 assert len({x[0] for x in ctf_rows+egg_rows})==16
-# Every hash corresponds to one intentional fictional code in the authored public or fixed case content.
-raw='\n'.join(f.read_text() for f in PUB.rglob('*.php') if f.name!='legacy_challenges.php')
-flags=set(re.findall(r'(?:ARENA|EGG)\{[A-Z0-9_]+\}',raw))
-digests={hashlib.sha256(v.encode()).hexdigest() for v in flags}
-for slug,points,digest in ctf_rows+egg_rows: assert digest in digests,slug
+raw='\n'.join(f.read_text() for f in PUB.rglob('*.php'))
+assert not re.search(r"(?:ARENA|EGG)\{[A-Z0-9_]+\}",raw), "Hard-coded game code found"
+assert "answer_hash" not in catalog and "answer_hash" not in eggs
+# Independently reproduce the configured derivation using a TEST-ONLY fixed key.
+def fixture_code(id,egg,key):
+    prefix='EGG' if egg else 'ARENA'
+    material=f"ARENA|season-one|{'egg' if egg else 'ctf'}|{id}".encode()
+    return prefix+"{S1_"+hmac.new(key,material,hashlib.sha256).hexdigest()[:16].upper()+"}"
+key=bytes(range(32))
+codes={}
+for rows,egg in [(ctf_rows,False),(egg_rows,True)]:
+    for slug,_points in rows:
+        code=fixture_code(slug,egg,key)
+        assert re.fullmatch(r'(?:ARENA|EGG)\{S1_[0-9A-F]{16}\}',code)
+        assert code!=fixture_code(slug,egg,bytes(reversed(range(32))))
+        assert code not in codes.values()
+        codes[slug]=code
+        if egg:
+            token=code[7:23]
+            assert len(token)==16 and "EGG{S1_"+token[:8]+token[8:]+"}"==code
+# Every egg has exactly the two independent, intentionally authored fragments.
+placements=re.findall(r"egg_fragment_(?:comment|mark)\('([^']+)',\s*([12])", raw)
+assert sorted(placements)==sorted((slug,str(part)) for slug,_pts in egg_rows for part in (1,2)),placements
+assert set(re.findall(r"source_seal\('([^']+)'",raw))=={slug for slug,_ in ctf_rows if slug.startswith('s1-source-')}
+seals=(PUB/'includes/seals.php').read_text()
+assert 'hash_hmac' in seals and 'hunt_key' in seals and 'rate_limit_key' in seals
+hunt=(PUB/'includes/hunt.php').read_text()
+assert 'hash_equals($expected, $flag)' in hunt and 'verify_post();' in hunt and 'rate_allow(' in hunt
+assert '[A-F0-9]{16}' in hunt and 'pattern=' in hunt
+assert 'discovery_code($id,false)' in (PUB/'case.php').read_text()
 # Case doors link only to defined fixed case records and each new case has a door.
 door_ids=set(re.findall(r"case_door\('([^']+)'",raw))
 case_ids={
@@ -65,9 +90,12 @@ assert 'move_uploaded_file' not in avatar
 assert "WHERE user_id = ?" in (PUB/'avatar.php').read_text()
 assert not (ROOT/'arena-private/settings.php').exists() and not list(PUB.rglob('*.sql'))
 ET.parse(PUB/'sitemap.xml')
+assert (ROOT/'docs/assets/arena-banner.webp').read_bytes()[8:12]==b'WEBP'
+for src in re.findall(r'<img src="([^"]+)"',(ROOT/'README.md').read_text()): assert (ROOT/src).is_file(),src
 if shutil.which('node'): subprocess.run(['node','--check',str(PUB/'assets/js/functions.js')],check=True)
 if shutil.which('php'):
-    for f in list(PUB.rglob('*.php'))+[ROOT/'arena-private/settings.example.php']:
+    for f in list(PUB.rglob('*.php'))+[ROOT/'arena-private/settings.example.php',ROOT/'tests/discovery_test.php']:
         subprocess.run(['php','-l',str(f)],check=True)
+    subprocess.run(['php',str(ROOT/'tests/discovery_test.php')],check=True)
 else: print('PHP lint unavailable in this workspace.')
-print('PASS: routes, 16 unique discoveries, flag digests, 8 hidden dossier doors, 2,415 XP, 6 WebP assets, additive schema, fixture leaderboard, duplicate constraint, upload controls, login fix, JavaScript and sitemap.')
+print('PASS: routes, 16 unique generated discoveries, ten distinct egg fragments, 8 dossier doors, 2,415 XP, 6 images, additive schema, fixture leaderboard, duplicate constraint, form declarations, upload controls, login fix, JavaScript, sitemap.')

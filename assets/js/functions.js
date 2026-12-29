@@ -171,4 +171,21 @@
         syncForm();
         if (status) status.textContent = saved ? 'Your browser did not clear the cookie.' : 'Saved preference cleared.';
     });
+    // Progressive enhancement only: server validation remains authoritative.
+    // This announces format readiness without validating discovery correctness locally.
+    $$('.capture-form').forEach(form => {
+        const input = $('input[name=flag]', form);
+        const feedback = $('.capture-feedback', form);
+        if (!input || !feedback) return;
+        const update = () => {
+            feedback.hidden = input.value.length === 0;
+            const valid = input.validity.valid;
+            feedback.textContent = valid ? 'Format accepted. Ready to submit.' : 'Check the prefix, S1_ marker, and sixteen uppercase hexadecimal characters.';
+            feedback.classList.toggle('capture-format-good', valid);
+            feedback.classList.toggle('capture-format-error', !valid);
+        };
+        input.addEventListener('input', update);
+        input.addEventListener('blur', update);
+        update();
+    });
 })();

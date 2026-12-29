@@ -457,3 +457,17 @@ html.motion-reduced .starfield { display: none; }
     .treasure-row { gap: 9px; }
     .treasure-row .season-symbol { flex-basis: 40px; width: 40px; height: 40px; }
 }
+
+/* 0.3.1 — subtle archive fragments and accessible claim feedback. */
+.relic-mark { margin: 8px 0; min-width: 0; }
+.relic-mark summary { cursor: pointer; color: #91aab8; font: 500 12px/1.5 var(--norse); }
+.relic-mark summary:hover,.relic-mark summary:focus-visible { color: var(--ice); }
+.relic-mark p { margin: 9px 0 0; overflow-wrap: anywhere; font-size: 12px; color: var(--amber); }
+.site-footer .relic-mark { position: relative; flex: 0 0 auto; margin: 0; }
+.site-footer .relic-mark summary { list-style: none; font: 22px var(--runic); padding: 7px 9px; }
+.site-footer .relic-mark summary::-webkit-details-marker { display: none; }
+.site-footer .relic-mark[open] p { position: absolute; bottom: 100%; right: 0; width: max-content; max-width: 210px; background: #0c1824; border: 1px solid var(--line); padding: 12px; border-radius: 6px; box-shadow: 0 8px 25px #0008; z-index: 3; }
+.capture-feedback { margin: 0; }
+.capture-format-good { color: var(--jade); }
+.capture-format-error { color: var(--amber); }
+@media(max-width: 620px) { .site-footer .relic-mark[open] p { left: 0; right: auto; } }

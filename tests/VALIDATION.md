@@ -1,19 +1,18 @@
-# ARENA 0.3 validation
+# ARENA 0.3.1 validation
 
-## Passed
-- All 19 public route references and shared layout/bootstrap references.
-- 11 current CTF entries, five separate Easter egg entries, 16 unique identifiers and total 2,415 current-season XP.
-- Every configured flag digest matches its authored source seal, fixed fictional dossier code or hidden egg code.
-- Eight dossier doors match exactly eight fictional case records; supplemental decisions are present for hard and extreme tiers.
-- Additive SQL migration contains five new tables and six seed records; six corresponding compressed WebP images exist.
-- Exact combined leaderboard SELECT executed against an in-memory SQLite fixture with distinct CTF and egg awards, including historical points. Verified aggregate totals, ordering, and filtering of players with no captures. The fixture is NOT a MariaDB test.
-- SQLite fixture verified a duplicate egg primary-key award is rejected; source schema includes the same unique constraint for MariaDB.
-- Static checks for current-session avatar access, bounded upload re-encoding, private settings separation, and corrected password hash reference.
-- JavaScript syntax and sitemap XML.
-- PHP token delimiter balance checked using a lexer; this is not PHP syntax lint.
-- ZIP archive integrity tested before delivery.
+## Offline verification performed
+
+- Existing route and link references; complete original artwork, new WebP README banner, six article/product images and README image paths.
+- 11 current CTF discoveries, five independent relics, 16 unique identifiers and the original 2,415 XP total.
+- Independently reproduced HMAC derivation with **test-only** fixture keys: distinct installation keys produce different code values, all 16 generated codes match the new format, and each egg's two ordered fragments reconstruct its expected code.
+- Verified all ten fragment placements and three source seals are present, eight concealed case doors still match their dossiers, and no raw current flag is hard-coded in public PHP source.
+- Exact format validation, CSRF/rate-limit and server-side matching declarations; corrected login rehash reference remains in place.
+- Exact leaderboard SELECT executed against synthetic in-memory SQLite rows, including prior CTF XP and new egg XP, and duplicate fixture award rejection.
+- Additive schema, private settings separation, sitemap XML, JavaScript syntax and PHP token-delimiter balance.
+- A native PHP discovery-helper test is supplied for running in an environment with PHP.
 
 ## Not verified
-No actual PHP runtime, MariaDB connection, Namecheap deployment, browser rendering, upload processing, real authentication/session flow, concurrency, mail or WAF behavior was tested in this workspace. The local Chromium executable target was missing. The inherited CDN/SRI release was not independently reverified. Avatar support requires patched and configured GD, upload limits, and actual staging verification. The package is not a security audit or production-readiness guarantee.
 
-Complete DEPLOYMENT_CHECKLIST.md before enabling public registrations/uploads. The existing 0.2 project and previous archive remain unchanged.
+PHP runtime/lint, actual MariaDB schema, session behavior, browser rendering, real form submissions, media processing, WAF, mail delivery and hosting configuration were not available for live verification in this workspace. The local Chromium launcher does not have a functioning binary target. External Bootstrap release/SRI was inherited and not independently reverified. Offline checks are not a security audit or production-readiness guarantee.
+
+No live server or GitHub repository modification was made. Run the staging checklist and preserve working live credentials. No schema migration is required from 0.3.0; old claims remain recorded, and the new private hunt key changes future code values.

@@ -17,7 +17,7 @@ return [
     'tagline' => 'Where vulnerabilities are exposed and defenses are forged.',
     'url' => 'https://arena.valhallasecuritylabs.com/',
     'organization_url' => 'https://valhallasecuritylabs.com/',
-    'version' => '0.3.0',
+    'version' => '0.3.1',
     'description' => 'Enter ARENA by Valhalla Security Labs: concealed capture-the-flag discoveries, Norse Easter eggs, player profiles, rankings, articles and responsible security research education.',
     'contact' => 'info@valhallasecuritylabs.com',
     // Override with an absolute path if the subdomain root cannot be a sibling of arena-private.

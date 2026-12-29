@@ -15,17 +15,21 @@ function capture_code(bool $egg): never {
     $route = $egg ? 'easter_eggs.php' : 'challenges.php';
     $catalog = require __DIR__ . ($egg ? '/eggs.php' : '/challenges.php');
     $flag = trim(post_value('flag'));
+    if (!hunt_ready()) {
+        flash('The discovery season is not configured yet. Please try again later.', 'notice');
+        redirect($route);
+    }
     $prefix = $egg ? 'EGG' : 'ARENA';
     try {
         if (!rate_allow($egg ? 'egg' : 'flag', 30, 600)) {
             flash('Submission limit reached. Try again later.', 'notice');
-        } elseif (strlen($flag) > 120 || !preg_match('/^' . $prefix . '\{[A-Z0-9_]+\}$/D', $flag)) {
+        } elseif (!preg_match('/^' . $prefix . '\{S1_[A-F0-9]{16}\}$/D', $flag)) {
             flash('Check the exact flag format and try again.', 'notice');
         } else {
-            $digest = hash('sha256', $flag);
             $match = null;
             foreach ($catalog as $definition) {
-                if (hash_equals($definition['answer_hash'], $digest)) {
+                $expected=discovery_code($definition['id'],$egg);
+                if ($expected!==null && hash_equals($expected, $flag)) {
                     $match = $definition;
                 }
             }
@@ -58,14 +62,25 @@ function capture_code(bool $egg): never {
 
 function code_form(bool $egg): void {
     $prefix = $egg ? 'EGG' : 'ARENA';
+    if (!hunt_ready()) {
+        echo '<div class="notice">The hunt is awaiting its private season configuration.</div>';
+        return;
+    }
     if (!isset($_SESSION['uid'])) {
         echo '<p>Sign in to claim discoveries and earn XP.</p><a class="arena-btn arena-btn-primary" href="login.php">Sign in</a> <a class="arena-btn arena-btn-outline" href="register.php">Join ARENA</a>';
         return;
     }
     ?>
-    <form class="arena-form" method="post" action="<?= $egg ? 'submit_egg.php' : 'submit_flag.php' ?>">
+    <form class="arena-form capture-form" method="post" action="<?= $egg ? 'submit_egg.php' : 'submit_flag.php' ?>" data-flag-prefix="<?= e($prefix) ?>">
         <?php csrf_field(); ?>
-        <label for="capture-code"><?= $egg ? 'Egg code' : 'CTF flag' ?><input id="capture-code" name="flag" class="mono" placeholder="<?= e($prefix) ?>{...}" maxlength="120" required autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+        <label for="capture-code"><?= $egg ? 'Egg code' : 'CTF flag' ?>
+            <input id="capture-code" name="flag" class="mono" placeholder="<?= e($prefix) ?>{S1_...}"
+                minlength="<?= strlen($prefix)+21 ?>" maxlength="<?= strlen($prefix)+21 ?>"
+                pattern="<?= e($prefix) ?>\{S1_[A-F0-9]{16}\}" required autocomplete="off"
+                autocapitalize="characters" spellcheck="false" aria-describedby="capture-help">
+        </label>
+        <p id="capture-help" class="small-note">Use <?= e($prefix) ?>{S1_…} with exactly sixteen uppercase hexadecimal characters after S1_. Do not insert spaces.</p>
+        <p class="capture-feedback small-note" role="status" aria-live="polite" hidden></p>
         <button class="arena-btn arena-btn-primary" type="submit"><?= $egg ? 'Claim Easter egg' : 'Capture flag' ?></button>
     </form>
     <?php

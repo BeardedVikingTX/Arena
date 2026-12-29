@@ -40,7 +40,7 @@ if (is_post()) {
 }
 page_start('Contact Valhalla', 'Contact Valhalla Security Labs about ARENA challenges, accounts, research questions and responsible disclosure.', 'contact.php', false);
 ?>
-<!-- ARENA{QUIET_RELAY_586} -->
+<?php source_seal('s1-source-contact'); ?>
 <main id="main-content" class="shell inner-page">
     <header class="page-heading"><p class="eyebrow">Open a communication channel</p><h1>Contact <span>Valhalla.</span></h1><p>Questions, challenge feedback, account help and responsible security reports are welcome.</p></header>
     <div class="content-layout">
@@ -61,7 +61,7 @@ page_start('Contact Valhalla', 'Contact Valhalla Security Labs about ARENA chall
         <aside class="content-aside">
             <div class="content-panel"><h2>Direct channel</h2><a class="contact-address" href="mailto:<?= e($config['contact']) ?>"><?= e($config['contact']) ?></a><p>For unexpected security problems, stop exercising the issue and send a concise, non-sensitive report.</p><a class="arena-btn arena-btn-outline" href="terms.php">Rules &amp; scope</a></div>
             <div class="content-panel"><h2>Project feedback</h2><p>Tell us which trials were clear, which hints helped and where you encountered accessibility issues.</p></div>
-        <?php case_door('s1-query-ledger','A fractured ledger note'); ?></aside>
+        <?php egg_fragment_mark('egg-frost',2,'ᚺ · Relay mark'); case_door('s1-query-ledger','A fractured ledger note'); ?></aside>
     </div>
 </main>
 <?php page_end(); ?>
